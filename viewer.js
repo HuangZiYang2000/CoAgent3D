@@ -33,7 +33,7 @@
     film.poster = asset.poster;
     film.width = asset.width;
     film.height = asset.height;
-    film.setAttribute('aria-label', scenes.get(section.id).title + ' — ' + (mode === 'comparison' ? 'Real / Blender' : 'Walkthrough'));
+    film.setAttribute('aria-label', scene.title + ' — ' + (mode === 'comparison' ? 'Real / Blender' : 'Blender Walkthrough'));
     film.loop = mode === 'walkthrough';
     section.querySelector('.film-error').hidden = true;
     section.querySelector('.film-error a').href = asset.file;
@@ -44,9 +44,13 @@
   function route(scroll = true) {
     const [rawId, requested] = location.hash.slice(1).split('/');
     const id = rawId === 'scannet1' ? 'cafe2' : rawId;
-    if (!scenes.has(id)) return;
+    const scene = scenes.get(id);
+    if (!scene) return;
     const section = document.getElementById(id);
-    displayMode(section, requested === 'walkthrough' ? requested : 'comparison');
+    const mode = requested === 'comparison' && scene.comparison
+      ? 'comparison'
+      : scene.walkthrough ? 'walkthrough' : 'comparison';
+    displayMode(section, mode);
     if (scroll) section.scrollIntoView({block: 'start'});
   }
   function updatePlayback() {
@@ -102,7 +106,7 @@
     if (!link) return;
     event.preventDefault();
     const section = link.closest('.scene');
-    const hash = section ? link.hash : '#' + link.dataset.scene + '/comparison';
+    const hash = link.hash;
     if (location.hash !== hash) history.pushState(null, '', hash);
     route(!section);
   });
