@@ -48,8 +48,9 @@ main > h2 { margin-bottom: clamp(1.5rem,3.5vw,3.5rem); text-align: center; font-
 .screen { background: #121118; overflow: hidden; border-radius: .6rem; }
 .film { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; }
 .film-error { margin: .6rem 0; }
-.screen--replica { position: relative; width: min(100%, 120vh); margin-inline: auto; }
-.screen--replica .film { aspect-ratio: 3 / 2; }
+.scene[data-mode="comparison"] .screen--method-grid {
+  position: relative; width: min(100%, calc(80vh * var(--grid-video-ratio, 1.5))); margin-inline: auto;
+}
 .method-labels {
   position: absolute; inset: 0; display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

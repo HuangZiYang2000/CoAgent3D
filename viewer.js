@@ -33,7 +33,14 @@
     film.poster = asset.poster;
     film.width = asset.width;
     film.height = asset.height;
-    film.setAttribute('aria-label', scene.title + ' — ' + (mode === 'comparison' ? 'Real / Blender' : 'Blender Walkthrough'));
+    const labels = section.querySelector('.method-labels');
+    if (labels) {
+      labels.hidden = mode !== 'comparison';
+      if (labels.hidden) film.removeAttribute('aria-describedby');
+      else film.setAttribute('aria-describedby', labels.id);
+    }
+    const modeLabel = section.querySelector('.modes [aria-current="true"]').textContent;
+    film.setAttribute('aria-label', scene.title + ' — ' + modeLabel);
     film.loop = mode === 'walkthrough';
     section.querySelector('.film-error').hidden = true;
     section.querySelector('.film-error a').href = asset.file;
