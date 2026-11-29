@@ -8,8 +8,8 @@
 <meta name="author" content="Ziyang Huang, Kaiming Xu, Yizhao Han, Xuan Yang, Xiaoxiao Long">
 <title>ScenePact: Relation-Guided Cooperative Repair for Editable 3D Scene Reconstruction</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="styles.css?v=scenepact-method-grids">
-<script defer src="viewer.js?v=scenepact-method-grids"></script>
+<link rel="stylesheet" href="styles.css?v=scenepact-walkthrough-grids">
+<script defer src="viewer.js?v=scenepact-walkthrough-grids"></script>
 </head>
 <body>
 <a class="skip" href="#videos">Skip to results</a>
@@ -72,13 +72,13 @@
     <h3 id="counter-title">Counter</h3>
     <nav class="modes" aria-label="Counter video format">
       <a href="#counter/comparison" data-mode="comparison">Method Comparison</a>
-      <a href="#counter/walkthrough" data-mode="walkthrough" aria-current="true">Blender Walkthrough</a>
+      <a href="#counter/walkthrough" data-mode="walkthrough" aria-current="true">Walkthrough</a>
     </nav>
   </header>
   <div class="screen screen--method-grid" style="--grid-video-ratio: 2.25">
-    <video class="film" controls muted playsinline preload="none" loop width="1280" height="720" poster="assets/stills/counter-walkthrough.jpg" src="assets/films/counter-walkthrough.mp4" aria-label="Counter — Blender Walkthrough"></video>
-    <ol class="method-labels" id="counter-methods" hidden aria-label="Methods in reading order">
-      <li>Reference</li>
+    <video class="film" controls muted playsinline preload="none" loop width="2340" height="1040" poster="assets/stills/counter-walkthrough-comparison.jpg" src="assets/films/counter-walkthrough-comparison.mp4" aria-label="Counter — Walkthrough" aria-describedby="counter-methods"></video>
+    <ol class="method-labels" id="counter-methods" aria-label="Methods in reading order">
+      <li>3DGS</li>
       <li>Replicate<wbr>AnyScene</li>
       <li>HoloScene</li>
       <li>GPT-6.2 Astra</li>
@@ -86,21 +86,21 @@
       <li class="ours">Ours</li>
     </ol>
   </div>
-  <p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/films/counter-walkthrough.mp4">Open video file</a></p>
-  <noscript><p><a href="assets/films/counter-method-comparison.mp4">Open Method Comparison</a> · <a href="assets/films/counter-walkthrough.mp4">Open Blender Walkthrough</a></p></noscript>
+  <p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/films/counter-walkthrough-comparison.mp4">Open video file</a></p>
+  <noscript><p><a href="assets/films/counter-method-comparison.mp4">Open Method Comparison</a> · <a href="assets/films/counter-walkthrough-comparison.mp4">Open Walkthrough</a></p></noscript>
 </article>
 <article class="scene" id="bonsai" aria-labelledby="bonsai-title" data-mode="walkthrough">
   <header class="scene-heading">
     <h3 id="bonsai-title">Bonsai</h3>
     <nav class="modes" aria-label="Bonsai video format">
       <a href="#bonsai/comparison" data-mode="comparison">Method Comparison</a>
-      <a href="#bonsai/walkthrough" data-mode="walkthrough" aria-current="true">Blender Walkthrough</a>
+      <a href="#bonsai/walkthrough" data-mode="walkthrough" aria-current="true">Walkthrough</a>
     </nav>
   </header>
   <div class="screen screen--method-grid" style="--grid-video-ratio: 2.25">
-    <video class="film" controls muted playsinline preload="none" loop width="1280" height="720" poster="assets/stills/bonsai-walkthrough.jpg" src="assets/films/bonsai-walkthrough.mp4" aria-label="Bonsai — Blender Walkthrough"></video>
-    <ol class="method-labels" id="bonsai-methods" hidden aria-label="Methods in reading order">
-      <li>Reference</li>
+    <video class="film" controls muted playsinline preload="none" loop width="2340" height="1040" poster="assets/stills/bonsai-walkthrough-comparison.jpg" src="assets/films/bonsai-walkthrough-comparison.mp4" aria-label="Bonsai — Walkthrough" aria-describedby="bonsai-methods"></video>
+    <ol class="method-labels" id="bonsai-methods" aria-label="Methods in reading order">
+      <li>3DGS</li>
       <li>Replicate<wbr>AnyScene</li>
       <li>HoloScene</li>
       <li>GPT-6.2 Astra</li>
@@ -108,8 +108,8 @@
       <li class="ours">Ours</li>
     </ol>
   </div>
-  <p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/films/bonsai-walkthrough.mp4">Open video file</a></p>
-  <noscript><p><a href="assets/films/bonsai-method-comparison.mp4">Open Method Comparison</a> · <a href="assets/films/bonsai-walkthrough.mp4">Open Blender Walkthrough</a></p></noscript>
+  <p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/films/bonsai-walkthrough-comparison.mp4">Open video file</a></p>
+  <noscript><p><a href="assets/films/bonsai-method-comparison.mp4">Open Method Comparison</a> · <a href="assets/films/bonsai-walkthrough-comparison.mp4">Open Walkthrough</a></p></noscript>
 </article>
 <article class="scene" id="cafe2" aria-labelledby="cafe2-title" data-mode="walkthrough">
   <header class="scene-heading">
@@ -223,6 +223,6 @@
 </article></div>
   </div>
 </main>
-<script type="application/json" id="catalog">[{"id":"cafe","title":"Café","walkthrough":{"file":"assets/films/cafe-walkthrough.mp4","poster":"assets/stills/cafe-walkthrough.jpg","width":960,"height":540,"fps":24.0,"frames":720,"duration":30.0},"comparison":{"file":"assets/films/cafe-comparison.mp4","poster":"assets/stills/cafe-comparison.jpg","width":1920,"height":540,"fps":24.0,"frames":361,"duration":15.041667}},{"id":"room","title":"Living Room","walkthrough":{"file":"assets/films/room-walkthrough.mp4","poster":"assets/stills/room-walkthrough.jpg","width":1280,"height":720,"fps":24.0,"frames":572,"duration":23.833333},"comparison":{"file":"assets/films/room-comparison.mp4","poster":"assets/stills/room-comparison.jpg","width":1512,"height":504,"fps":24.0,"frames":311,"duration":12.958333}},{"id":"counter","title":"Counter","comparison":{"file":"assets/films/counter-method-comparison.mp4","poster":"assets/stills/counter-method-comparison.jpg","width":2340,"height":1040,"fps":24.0,"frames":240,"duration":10.0},"walkthrough":{"file":"assets/films/counter-walkthrough.mp4","poster":"assets/stills/counter-walkthrough.jpg","width":1280,"height":720,"fps":24.0,"frames":240,"duration":10.0}},{"id":"bonsai","title":"Bonsai","comparison":{"file":"assets/films/bonsai-method-comparison.mp4","poster":"assets/stills/bonsai-method-comparison.jpg","width":2340,"height":1040,"fps":24.0,"frames":292,"duration":12.166667},"walkthrough":{"file":"assets/films/bonsai-walkthrough.mp4","poster":"assets/stills/bonsai-walkthrough.jpg","width":1280,"height":720,"fps":24.0,"frames":240,"duration":10.0}},{"id":"cafe2","title":"cafe2","walkthrough":{"file":"assets/films/cafe2-walkthrough.mp4","poster":"assets/stills/cafe2-walkthrough.jpg","width":1280,"height":720,"fps":30.0,"frames":870,"duration":29.0},"comparison":{"file":"assets/films/cafe2-comparison.mp4","poster":"assets/stills/cafe2-comparison.jpg","width":1296,"height":484,"fps":30.0,"frames":4228,"duration":140.933333}},{"id":"cinema","title":"Home Cinema","walkthrough":{"file":"assets/films/cinema-walkthrough.mp4","poster":"assets/stills/cinema-walkthrough.jpg","width":960,"height":540,"fps":24.0,"frames":720,"duration":30.0},"comparison":{"file":"assets/films/cinema-comparison.mp4","poster":"assets/stills/cinema-comparison.jpg","width":1920,"height":540,"fps":24.0,"frames":369,"duration":15.375}},{"id":"hotel","title":"Hotel Room","walkthrough":{"file":"assets/films/hotel-walkthrough.mp4","poster":"assets/stills/hotel-walkthrough.jpg","width":960,"height":540,"fps":24.0,"frames":720,"duration":30.0},"comparison":{"file":"assets/films/hotel-comparison.mp4","poster":"assets/stills/hotel-comparison.jpg","width":1920,"height":540,"fps":24.0,"frames":411,"duration":17.125}},{"id":"dining","title":"Dining Room","walkthrough":{"file":"assets/films/dining-walkthrough.mp4","poster":"assets/stills/dining-walkthrough.jpg","width":960,"height":540,"fps":24.0,"frames":720,"duration":30.0},"comparison":{"file":"assets/films/dining-comparison.mp4","poster":"assets/stills/dining-comparison.jpg","width":1920,"height":540,"fps":24.0,"frames":379,"duration":15.791667}},{"id":"room1","title":"Replica Room 1","comparison":{"file":"assets/films/room1-comparison.mp4","poster":"assets/stills/room1-comparison.jpg","width":1536,"height":1024,"fps":30.0,"frames":811,"duration":27.033}},{"id":"room2","title":"Replica Room 2","comparison":{"file":"assets/films/room2-comparison.mp4","poster":"assets/stills/room2-comparison.jpg","width":1536,"height":1024,"fps":30.0,"frames":731,"duration":24.366667}},{"id":"room3","title":"Replica Room 3","comparison":{"file":"assets/films/room3-comparison.mp4","poster":"assets/stills/room3-comparison.jpg","width":1536,"height":1024,"fps":30.0,"frames":371,"duration":12.366}}]</script>
+<script type="application/json" id="catalog">[{"id":"cafe","title":"Café","walkthrough":{"file":"assets/films/cafe-walkthrough.mp4","poster":"assets/stills/cafe-walkthrough.jpg","width":960,"height":540,"fps":24.0,"frames":720,"duration":30.0},"comparison":{"file":"assets/films/cafe-comparison.mp4","poster":"assets/stills/cafe-comparison.jpg","width":1920,"height":540,"fps":24.0,"frames":361,"duration":15.041667}},{"id":"room","title":"Living Room","walkthrough":{"file":"assets/films/room-walkthrough.mp4","poster":"assets/stills/room-walkthrough.jpg","width":1280,"height":720,"fps":24.0,"frames":572,"duration":23.833333},"comparison":{"file":"assets/films/room-comparison.mp4","poster":"assets/stills/room-comparison.jpg","width":1512,"height":504,"fps":24.0,"frames":311,"duration":12.958333}},{"id":"counter","title":"Counter","comparison":{"file":"assets/films/counter-method-comparison.mp4","poster":"assets/stills/counter-method-comparison.jpg","width":2340,"height":1040,"fps":24.0,"frames":240,"duration":10.0},"walkthrough":{"file":"assets/films/counter-walkthrough-comparison.mp4","poster":"assets/stills/counter-walkthrough-comparison.jpg","width":2340,"height":1040,"fps":24.0,"frames":360,"duration":15.0,"firstMethod":"3DGS"}},{"id":"bonsai","title":"Bonsai","comparison":{"file":"assets/films/bonsai-method-comparison.mp4","poster":"assets/stills/bonsai-method-comparison.jpg","width":2340,"height":1040,"fps":24.0,"frames":292,"duration":12.166667},"walkthrough":{"file":"assets/films/bonsai-walkthrough-comparison.mp4","poster":"assets/stills/bonsai-walkthrough-comparison.jpg","width":2340,"height":1040,"fps":24.0,"frames":360,"duration":15.0,"firstMethod":"3DGS"}},{"id":"cafe2","title":"cafe2","walkthrough":{"file":"assets/films/cafe2-walkthrough.mp4","poster":"assets/stills/cafe2-walkthrough.jpg","width":1280,"height":720,"fps":30.0,"frames":870,"duration":29.0},"comparison":{"file":"assets/films/cafe2-comparison.mp4","poster":"assets/stills/cafe2-comparison.jpg","width":1296,"height":484,"fps":30.0,"frames":4228,"duration":140.933333}},{"id":"cinema","title":"Home Cinema","walkthrough":{"file":"assets/films/cinema-walkthrough.mp4","poster":"assets/stills/cinema-walkthrough.jpg","width":960,"height":540,"fps":24.0,"frames":720,"duration":30.0},"comparison":{"file":"assets/films/cinema-comparison.mp4","poster":"assets/stills/cinema-comparison.jpg","width":1920,"height":540,"fps":24.0,"frames":369,"duration":15.375}},{"id":"hotel","title":"Hotel Room","walkthrough":{"file":"assets/films/hotel-walkthrough.mp4","poster":"assets/stills/hotel-walkthrough.jpg","width":960,"height":540,"fps":24.0,"frames":720,"duration":30.0},"comparison":{"file":"assets/films/hotel-comparison.mp4","poster":"assets/stills/hotel-comparison.jpg","width":1920,"height":540,"fps":24.0,"frames":411,"duration":17.125}},{"id":"dining","title":"Dining Room","walkthrough":{"file":"assets/films/dining-walkthrough.mp4","poster":"assets/stills/dining-walkthrough.jpg","width":960,"height":540,"fps":24.0,"frames":720,"duration":30.0},"comparison":{"file":"assets/films/dining-comparison.mp4","poster":"assets/stills/dining-comparison.jpg","width":1920,"height":540,"fps":24.0,"frames":379,"duration":15.791667}},{"id":"room1","title":"Replica Room 1","comparison":{"file":"assets/films/room1-comparison.mp4","poster":"assets/stills/room1-comparison.jpg","width":1536,"height":1024,"fps":30.0,"frames":811,"duration":27.033}},{"id":"room2","title":"Replica Room 2","comparison":{"file":"assets/films/room2-comparison.mp4","poster":"assets/stills/room2-comparison.jpg","width":1536,"height":1024,"fps":30.0,"frames":731,"duration":24.366667}},{"id":"room3","title":"Replica Room 3","comparison":{"file":"assets/films/room3-comparison.mp4","poster":"assets/stills/room3-comparison.jpg","width":1536,"height":1024,"fps":30.0,"frames":371,"duration":12.366}}]</script>
 </body>
 </html>

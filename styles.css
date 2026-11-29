@@ -48,7 +48,7 @@ main > h2 { margin-bottom: clamp(1.5rem,3.5vw,3.5rem); text-align: center; font-
 .screen { background: #121118; overflow: hidden; border-radius: .6rem; }
 .film { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; }
 .film-error { margin: .6rem 0; }
-.scene[data-mode="comparison"] .screen--method-grid {
+.screen--method-grid {
   position: relative; width: min(100%, calc(80vh * var(--grid-video-ratio, 1.5))); margin-inline: auto;
 }
 .method-labels {

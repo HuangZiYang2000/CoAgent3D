@@ -35,7 +35,13 @@
     film.height = asset.height;
     const labels = section.querySelector('.method-labels');
     if (labels) {
-      labels.hidden = mode !== 'comparison';
+      const screen = film.closest('.screen');
+      labels.hidden = mode !== 'comparison' && !asset.firstMethod;
+      screen.classList.toggle('screen--method-grid', !labels.hidden);
+      if (!labels.hidden) {
+        screen.style.setProperty('--grid-video-ratio', asset.width / asset.height);
+        labels.firstElementChild.textContent = asset.firstMethod ?? 'Reference';
+      }
       if (labels.hidden) film.removeAttribute('aria-describedby');
       else film.setAttribute('aria-describedby', labels.id);
     }
