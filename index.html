@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#16141a">
-<meta name="description" content="ScenePact: Relation-Guided Cooperative Repair for Editable 3D Scene Reconstruction. Camera-matched Real / Blender videos and reconstructed-scene walkthroughs.">
+<meta name="description" content="ScenePact: Relation-Guided Cooperative Repair for Agentic 3D Scene Reconstruction. Camera-matched Real / Blender videos and reconstructed-scene walkthroughs.">
 <meta name="author" content="Ziyang Huang, Kaiming Xu, Yizhao Han, Xuan Yang, Xiaoxiao Long">
-<title>ScenePact: Relation-Guided Cooperative Repair for Editable 3D Scene Reconstruction</title>
+<title>ScenePact: Relation-Guided Cooperative Repair for Agentic 3D Scene Reconstruction</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="styles.css?v=scenepact-nine">
-<script defer src="viewer.js?v=scenepact-nine"></script>
+<link rel="stylesheet" href="styles.css?v=scenepact-room-hero">
+<script defer src="viewer.js?v=scenepact-room-hero"></script>
 </head>
 <body>
 <a class="skip" href="#videos">Skip to results</a>
 <header class="hero">
-  <img class="teaser-background" src="assets/figures/teaser.jpg" alt="Café input views, reconstructed appearance and geometry, and object relations">
+  <video id="cover-film" class="cover-film" muted playsinline loop preload="none" poster="assets/figures/room-ours-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/figures/room-ours-walkthroughs.mp4" type="video/mp4"></video>
   <div class="intro">
-    <h1>ScenePact</h1>
-    <p class="subtitle">Relation-Guided Cooperative Repair for Editable 3D Scene Reconstruction</p>
+    <h1 aria-label="ScenePact: Relation-Guided Cooperative Repair for Agentic 3D Scene Reconstruction">ScenePact</h1>
+    <p class="subtitle">Relation-Guided Cooperative Repair for Agentic 3D Scene Reconstruction</p>
     <p class="authors"><span>Ziyang Huang</span><span>Kaiming Xu</span><span>Yizhao Han</span><span>Xuan Yang</span><span>Xiaoxiao Long</span></p>
     <p class="affiliation">Nanjing University</p>
     <ul class="resources" aria-label="Project resources"><li>arXiv <small>Coming soon</small></li><li>Code <small>Coming soon</small></li></ul>
   </div>
   <a class="watch" href="#videos">Explore ScenePact<span aria-hidden="true"></span></a>
+  <button class="cover-toggle" id="cover-toggle" type="button" hidden>Play background</button>
 </header>
 <main id="videos">
   <section class="overview" aria-label="Overview">

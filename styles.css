@@ -14,8 +14,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #976bd4; outline-offs
 .skip { position: absolute; top: -6rem; left: 1rem; z-index: 5; padding: .8rem 1rem; color: #18151a; background: white; }
 .skip:focus { top: 1rem; }
 .hero { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 96vh; min-height: 96svh; padding: 5rem 1.25rem 6rem; overflow: hidden; color: white; background: #202024; text-align: center; }
-.teaser-background, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
-.teaser-background { z-index: -2; object-fit: cover; }
+.cover-film, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover-film { z-index: -2; object-fit: cover; }
 .hero::after { content: ""; z-index: -1; background: linear-gradient(0deg, #141217a8, #19151ccc 55%, #19151c70); }
 .overview { margin: 0 auto clamp(3rem,6vw,6rem); max-width: 76rem; }
 .overview p { max-width: 75ch; margin: 0 auto clamp(1.5rem,3vw,3rem); font-size: clamp(1.08rem,1.6vw,1.4rem); line-height: 1.65; }
@@ -31,10 +31,11 @@ h1 { display: inline-block; font-size: clamp(3.2rem,10.4vw,9.5rem); font-weight:
 .resources { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; list-style: none; margin: 1.55rem 0 0; padding: 0; }
 .resources li { display: inline-flex; align-items: center; gap: .55rem; background: rgba(22,19,27,.77); border: 1px solid #ffffff66; border-radius: 2rem; padding: .46rem .95rem; font-size: .94rem; font-weight: 600; text-shadow: none; }
 .resources small { color: #e2dce9; font-size: .81rem; font-weight: 400; }
-.watch { position: absolute; bottom: max(1.2rem,env(safe-area-inset-bottom)); color: white; }
+.watch, .cover-toggle { position: absolute; bottom: max(1.2rem,env(safe-area-inset-bottom)); color: white; }
 .watch { left: 50%; transform: translateX(-50%); display: grid; justify-items: center; gap: .58rem; padding: .65rem; font-size: .88rem; text-decoration: none; }
 .watch span { height: .6rem; width: .6rem; transform: rotate(45deg); border: solid white; border-width: 0 1.5px 1.5px 0; }
 
+.cover-toggle { right: max(1rem, env(safe-area-inset-right)); font: inherit; font-size: .82rem; border: 1px solid #ffffff63; background: #17151dbf; border-radius: .4rem; padding: .42rem .65rem; cursor: pointer; }
 main { padding: clamp(2.5rem,5.5vw,5.5rem) clamp(1rem,4vw,4rem) 6rem; max-width: 105rem; margin: auto; }
 .scene-group { scroll-margin-top: 1.25rem; }
 .scene-group + .scene-group { border-top: 1px solid var(--rule); padding-top: clamp(1.75rem,3.5vw,3.5rem); }
