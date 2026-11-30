@@ -8,13 +8,13 @@
 <meta name="author" content="Ziyang Huang, Kaiming Xu, Yizhao Han, Xuan Yang, Xiaoxiao Long">
 <title>ScenePact: Relation-Guided Cooperative Repair for Editable 3D Scene Reconstruction</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="styles.css?v=scenepact-scene-groups">
-<script defer src="viewer.js?v=scenepact-walkthrough-grids"></script>
+<link rel="stylesheet" href="styles.css?v=scenepact-nine">
+<script defer src="viewer.js?v=scenepact-nine"></script>
 </head>
 <body>
 <a class="skip" href="#videos">Skip to results</a>
 <header class="hero">
-  <video id="cover-film" class="cover-film" muted playsinline loop preload="none" poster="assets/stills/cover-reel.jpg" aria-hidden="true" tabindex="-1"><source src="assets/films/cover-reel.mp4" type="video/mp4"></video>
+  <img class="teaser-background" src="assets/figures/teaser.jpg" alt="Café input views, reconstructed appearance and geometry, and object relations">
   <div class="intro">
     <h1>ScenePact</h1>
     <p class="subtitle">Relation-Guided Cooperative Repair for Editable 3D Scene Reconstruction</p>
@@ -22,222 +22,114 @@
     <p class="affiliation">Nanjing University</p>
     <ul class="resources" aria-label="Project resources"><li>arXiv <small>Coming soon</small></li><li>Code <small>Coming soon</small></li></ul>
   </div>
-  <a class="watch" href="#videos">Explore videos<span aria-hidden="true"></span></a>
-  <button class="cover-toggle" id="cover-toggle" type="button" hidden aria-label="Play background video">Play background</button>
+  <a class="watch" href="#videos">Explore ScenePact<span aria-hidden="true"></span></a>
 </header>
 <main id="videos">
+  <section class="overview" aria-label="Overview">
+    <p>ScenePact reconstructs photorealistic, editable 3D scenes from input images through relation-guided cooperative repair. Agents prepare repairs in parallel with full-scene context and coordinate coupled edits through shared decisions supported by an evolving relation graph. Render comparisons and targeted mesh cross-sections guide iterative repair and independent review, refining appearance and object geometry while resolving support and contact inconsistencies.</p>
+    <a href="assets/figures/pipeline.png" aria-label="View full-resolution ScenePact pipeline"><img src="assets/figures/pipeline.png" alt="ScenePact pipeline from input views and initial scene assembly through diagnosis, parallel repair, independent review and delivery" width="3000" loading="lazy"></a>
+  </section>
   <div class="gallery">
     <nav class="contents" aria-label="Scenes">
-      <div class="contents-group" role="group" aria-label="Comparison">
-        <p class="contents-heading" aria-hidden="true">Comparison</p>
-        <a href="#room" data-scene="room">Living Room</a>
-        <a href="#counter" data-scene="counter">Counter</a>
-        <a href="#bonsai" data-scene="bonsai">Bonsai</a>
-        <a href="#cafe2" data-scene="cafe2">cafe2</a>
-        <a href="#room1" data-scene="room1">Replica Room 1</a>
-        <a href="#room2" data-scene="room2">Replica Room 2</a>
-        <a href="#room3" data-scene="room3">Replica Room 3</a>
-      </div>
-      <div class="contents-group" role="group" aria-label="More Results">
-        <p class="contents-heading" aria-hidden="true">More Results</p>
-        <a href="#cafe" data-scene="cafe">Café</a>
-        <a href="#cinema" data-scene="cinema">Home Cinema</a>
-        <a href="#hotel" data-scene="hotel">Hotel Room</a>
-        <a href="#dining" data-scene="dining">Dining Room</a>
-      </div>
-    </nav>
-    <div class="scene-list">
-      <section class="scene-group" id="comparison" aria-labelledby="comparison-title">
-        <h2 id="comparison-title">Comparison</h2>
-        <article class="scene" id="room" aria-labelledby="room-title" data-mode="walkthrough">
-          <header class="scene-heading">
-            <h3 id="room-title">Living Room</h3>
-            <nav class="modes" aria-label="Living Room video format">
-              <a href="#room/comparison" data-mode="comparison">Real / Blender</a>
-              <a href="#room/walkthrough" data-mode="walkthrough" aria-current="true">Blender Walkthrough</a>
-            </nav>
-          </header>
-          <div class="screen">
-            <video class="film" controls muted playsinline preload="none" loop width="1280" height="720" poster="assets/stills/room-walkthrough.jpg" src="assets/films/room-walkthrough.mp4" aria-label="Living Room — Blender Walkthrough"></video>
-          </div>
-          <p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/films/room-walkthrough.mp4">Open video file</a></p>
-          <noscript><p><a href="assets/films/room-comparison.mp4">Open comparison</a> · <a href="assets/films/room-walkthrough.mp4">Open Blender Walkthrough</a></p></noscript>
-        </article>
-        <article class="scene" id="counter" aria-labelledby="counter-title" data-mode="walkthrough">
-          <header class="scene-heading">
-            <h3 id="counter-title">Counter</h3>
-            <nav class="modes" aria-label="Counter video format">
-              <a href="#counter/comparison" data-mode="comparison">Method Comparison</a>
-              <a href="#counter/walkthrough" data-mode="walkthrough" aria-current="true">Walkthrough</a>
-            </nav>
-          </header>
-          <div class="screen screen--method-grid" style="--grid-video-ratio: 2.25">
-            <video class="film" controls muted playsinline preload="none" loop width="2340" height="1040" poster="assets/stills/counter-walkthrough-comparison.jpg" src="assets/films/counter-walkthrough-comparison.mp4" aria-label="Counter — Walkthrough" aria-describedby="counter-methods"></video>
-            <ol class="method-labels" id="counter-methods" aria-label="Methods in reading order">
-              <li>3DGS</li>
-              <li>Replicate<wbr>AnyScene</li>
-              <li>HoloScene</li>
-              <li>GPT-6.2 Astra</li>
-              <li>AHa-3D</li>
-              <li class="ours">Ours</li>
-            </ol>
-          </div>
-          <p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/films/counter-walkthrough-comparison.mp4">Open video file</a></p>
-          <noscript><p><a href="assets/films/counter-method-comparison.mp4">Open Method Comparison</a> · <a href="assets/films/counter-walkthrough-comparison.mp4">Open Walkthrough</a></p></noscript>
-        </article>
-        <article class="scene" id="bonsai" aria-labelledby="bonsai-title" data-mode="walkthrough">
-          <header class="scene-heading">
-            <h3 id="bonsai-title">Bonsai</h3>
-            <nav class="modes" aria-label="Bonsai video format">
-              <a href="#bonsai/comparison" data-mode="comparison">Method Comparison</a>
-              <a href="#bonsai/walkthrough" data-mode="walkthrough" aria-current="true">Walkthrough</a>
-            </nav>
-          </header>
-          <div class="screen screen--method-grid" style="--grid-video-ratio: 2.25">
-            <video class="film" controls muted playsinline preload="none" loop width="2340" height="1040" poster="assets/stills/bonsai-walkthrough-comparison.jpg" src="assets/films/bonsai-walkthrough-comparison.mp4" aria-label="Bonsai — Walkthrough" aria-describedby="bonsai-methods"></video>
-            <ol class="method-labels" id="bonsai-methods" aria-label="Methods in reading order">
-              <li>3DGS</li>
-              <li>Replicate<wbr>AnyScene</li>
-              <li>HoloScene</li>
-              <li>GPT-6.2 Astra</li>
-              <li>AHa-3D</li>
-              <li class="ours">Ours</li>
-            </ol>
-          </div>
-          <p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/films/bonsai-walkthrough-comparison.mp4">Open video file</a></p>
-          <noscript><p><a href="assets/films/bonsai-method-comparison.mp4">Open Method Comparison</a> · <a href="assets/films/bonsai-walkthrough-comparison.mp4">Open Walkthrough</a></p></noscript>
-        </article>
-        <article class="scene" id="cafe2" aria-labelledby="cafe2-title" data-mode="walkthrough">
-          <header class="scene-heading">
-            <h3 id="cafe2-title">cafe2</h3>
-            <nav class="modes" aria-label="cafe2 video format">
-              <a href="#cafe2/comparison" data-mode="comparison">Real / Blender</a>
-              <a href="#cafe2/walkthrough" data-mode="walkthrough" aria-current="true">Blender Walkthrough</a>
-            </nav>
-          </header>
-          <div class="screen">
-            <video class="film" controls muted playsinline preload="none" loop width="1280" height="720" poster="assets/stills/cafe2-walkthrough.jpg" src="assets/films/cafe2-walkthrough.mp4" aria-label="cafe2 — Blender Walkthrough"></video>
-          </div>
-          <p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/films/cafe2-walkthrough.mp4">Open video file</a></p>
-          <noscript><p><a href="assets/films/cafe2-comparison.mp4">Open comparison</a> · <a href="assets/films/cafe2-walkthrough.mp4">Open Blender Walkthrough</a></p></noscript>
-        </article>
-        <article class="scene" id="room1" aria-labelledby="room1-title" data-mode="comparison">
-          <header class="scene-heading">
-            <h3 id="room1-title">Replica Room 1</h3>
-          </header>
-          <div class="screen screen--method-grid">
-            <video class="film" controls muted playsinline preload="none" width="1536" height="1024" poster="assets/stills/room1-comparison.jpg" src="assets/films/room1-comparison.mp4" aria-label="Replica Room 1 — Method comparison" aria-describedby="room1-methods"></video>
-            <ol class="method-labels" id="room1-methods" aria-label="Methods in reading order">
-              <li>Reference</li>
-              <li>Replicate<wbr>AnyScene</li>
-              <li>HoloScene</li>
-              <li>GPT-6.2 Astra</li>
-              <li>AHa-3D</li>
-              <li class="ours">Ours</li>
-            </ol>
-          </div>
-          <p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/films/room1-comparison.mp4">Open video file</a></p>
-          <noscript><p><a href="assets/films/room1-comparison.mp4">Open comparison</a></p></noscript>
-        </article>
-        <article class="scene" id="room2" aria-labelledby="room2-title" data-mode="comparison">
-          <header class="scene-heading">
-            <h3 id="room2-title">Replica Room 2</h3>
-          </header>
-          <div class="screen screen--method-grid">
-            <video class="film" controls muted playsinline preload="none" width="1536" height="1024" poster="assets/stills/room2-comparison.jpg" src="assets/films/room2-comparison.mp4" aria-label="Replica Room 2 — Method comparison" aria-describedby="room2-methods"></video>
-            <ol class="method-labels" id="room2-methods" aria-label="Methods in reading order">
-              <li>Reference</li>
-              <li>Replicate<wbr>AnyScene</li>
-              <li>HoloScene</li>
-              <li>GPT-6.2 Astra</li>
-              <li>AHa-3D</li>
-              <li class="ours">Ours</li>
-            </ol>
-          </div>
-          <p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/films/room2-comparison.mp4">Open video file</a></p>
-          <noscript><p><a href="assets/films/room2-comparison.mp4">Open comparison</a></p></noscript>
-        </article>
-        <article class="scene" id="room3" aria-labelledby="room3-title" data-mode="comparison">
-          <header class="scene-heading">
-            <h3 id="room3-title">Replica Room 3</h3>
-          </header>
-          <div class="screen screen--method-grid">
-            <video class="film" controls muted playsinline preload="none" width="1536" height="1024" poster="assets/stills/room3-comparison.jpg" src="assets/films/room3-comparison.mp4" aria-label="Replica Room 3 — Method comparison" aria-describedby="room3-methods"></video>
-            <ol class="method-labels" id="room3-methods" aria-label="Methods in reading order">
-              <li>Reference</li>
-              <li>Replicate<wbr>AnyScene</li>
-              <li>HoloScene</li>
-              <li>GPT-6.2 Astra</li>
-              <li>AHa-3D</li>
-              <li class="ours">Ours</li>
-            </ol>
-          </div>
-          <p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/films/room3-comparison.mp4">Open video file</a></p>
-          <noscript><p><a href="assets/films/room3-comparison.mp4">Open comparison</a></p></noscript>
-        </article>
-      </section>
-      <section class="scene-group" id="more-results" aria-labelledby="more-results-title">
-        <h2 id="more-results-title">More Results</h2>
-        <article class="scene" id="cafe" aria-labelledby="cafe-title" data-mode="walkthrough">
-          <header class="scene-heading">
-            <h3 id="cafe-title">Café</h3>
-            <nav class="modes" aria-label="Café video format">
-              <a href="#cafe/comparison" data-mode="comparison">Real / Blender</a>
-              <a href="#cafe/walkthrough" data-mode="walkthrough" aria-current="true">Blender Walkthrough</a>
-            </nav>
-          </header>
-          <div class="screen">
-            <video class="film" controls muted playsinline preload="none" loop width="960" height="540" poster="assets/stills/cafe-walkthrough.jpg" src="assets/films/cafe-walkthrough.mp4" aria-label="Café — Blender Walkthrough"></video>
-          </div>
-          <p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/films/cafe-walkthrough.mp4">Open video file</a></p>
-          <noscript><p><a href="assets/films/cafe-comparison.mp4">Open comparison</a> · <a href="assets/films/cafe-walkthrough.mp4">Open Blender Walkthrough</a></p></noscript>
-        </article>
-        <article class="scene" id="cinema" aria-labelledby="cinema-title" data-mode="walkthrough">
-          <header class="scene-heading">
-            <h3 id="cinema-title">Home Cinema</h3>
-            <nav class="modes" aria-label="Home Cinema video format">
-              <a href="#cinema/comparison" data-mode="comparison">Real / Blender</a>
-              <a href="#cinema/walkthrough" data-mode="walkthrough" aria-current="true">Blender Walkthrough</a>
-            </nav>
-          </header>
-          <div class="screen">
-            <video class="film" controls muted playsinline preload="none" loop width="960" height="540" poster="assets/stills/cinema-walkthrough.jpg" src="assets/films/cinema-walkthrough.mp4" aria-label="Home Cinema — Blender Walkthrough"></video>
-          </div>
-          <p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/films/cinema-walkthrough.mp4">Open video file</a></p>
-          <noscript><p><a href="assets/films/cinema-comparison.mp4">Open comparison</a> · <a href="assets/films/cinema-walkthrough.mp4">Open Blender Walkthrough</a></p></noscript>
-        </article>
-        <article class="scene" id="hotel" aria-labelledby="hotel-title" data-mode="walkthrough">
-          <header class="scene-heading">
-            <h3 id="hotel-title">Hotel Room</h3>
-            <nav class="modes" aria-label="Hotel Room video format">
-              <a href="#hotel/comparison" data-mode="comparison">Real / Blender</a>
-              <a href="#hotel/walkthrough" data-mode="walkthrough" aria-current="true">Blender Walkthrough</a>
-            </nav>
-          </header>
-          <div class="screen">
-            <video class="film" controls muted playsinline preload="none" loop width="960" height="540" poster="assets/stills/hotel-walkthrough.jpg" src="assets/films/hotel-walkthrough.mp4" aria-label="Hotel Room — Blender Walkthrough"></video>
-          </div>
-          <p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/films/hotel-walkthrough.mp4">Open video file</a></p>
-          <noscript><p><a href="assets/films/hotel-comparison.mp4">Open comparison</a> · <a href="assets/films/hotel-walkthrough.mp4">Open Blender Walkthrough</a></p></noscript>
-        </article>
-        <article class="scene" id="dining" aria-labelledby="dining-title" data-mode="walkthrough">
-          <header class="scene-heading">
-            <h3 id="dining-title">Dining Room</h3>
-            <nav class="modes" aria-label="Dining Room video format">
-              <a href="#dining/comparison" data-mode="comparison">Real / Blender</a>
-              <a href="#dining/walkthrough" data-mode="walkthrough" aria-current="true">Blender Walkthrough</a>
-            </nav>
-          </header>
-          <div class="screen">
-            <video class="film" controls muted playsinline preload="none" loop width="960" height="540" poster="assets/stills/dining-walkthrough.jpg" src="assets/films/dining-walkthrough.mp4" aria-label="Dining Room — Blender Walkthrough"></video>
-          </div>
-          <p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/films/dining-walkthrough.mp4">Open video file</a></p>
-          <noscript><p><a href="assets/films/dining-comparison.mp4">Open comparison</a> · <a href="assets/films/dining-walkthrough.mp4">Open Blender Walkthrough</a></p></noscript>
-        </article>
-      </section>
-    </div>
-  </div>
+<div class="contents-group" role="group" aria-label="Comparison"><p class="contents-heading" aria-hidden="true">Comparison</p>
+<a href="#room" data-scene="room">Living Room</a>
+<a href="#counter" data-scene="counter">Counter</a>
+<a href="#bonsai" data-scene="bonsai">Bonsai</a>
+<a href="#kitchen" data-scene="kitchen">Kitchen</a>
+<a href="#cafe2" data-scene="cafe2">cafe2</a>
+<a href="#scannet0114" data-scene="scannet0114">ScanNet 0114_00</a>
+<a href="#room1" data-scene="room1">Replica Room 1</a>
+<a href="#room2" data-scene="room2">Replica Room 2</a>
+<a href="#room3" data-scene="room3">Replica Room 3</a>
+</div>
+<div class="contents-group" role="group" aria-label="More Results"><p class="contents-heading" aria-hidden="true">More Results</p>
+<a href="#cafe" data-scene="cafe">Café</a>
+</div>
+</nav>
+<div class="scene-list">
+<section class="scene-group" id="comparison" aria-labelledby="comparison-title"><h2 id="comparison-title">Comparison</h2>
+<article class="scene" id="room" aria-labelledby="room-title" data-mode="walkthrough">
+<header class="scene-heading"><h3 id="room-title">Living Room</h3><nav class="modes" aria-label="Living Room video format"><a data-mode="comparison" href="#room/comparison">Method Comparison</a><a data-mode="walkthrough" href="#room/walkthrough" aria-current="true">Walkthrough</a></nav></header>
+<div class="screen screen--method-grid" style="--grid-video-ratio: 2.25"><video class="film" controls muted playsinline preload="none" loop width="2340" height="1040" src="assets/results/mip360_room_walkthrough_six_panel.mp4" poster="assets/results/mip360_room_walkthrough_six_panel.jpg" aria-label="Living Room — Walkthrough" aria-describedby="room-methods"></video>
+<ol class="method-labels" id="room-methods" aria-label="Methods in reading order"><li>3DGS</li><li>Replicate<wbr>AnyScene</li><li>HoloScene</li><li>GPT-6.2 Astra</li><li>AHa-3D</li><li class="ours">Ours</li></ol>
+</div>
+<p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/results/mip360_room_walkthrough_six_panel.mp4">Open video file</a></p>
+<noscript><p><a href="assets/results/mip360_room_inputview_six_panel.mp4">Open Method Comparison</a> · <a href="assets/results/mip360_room_walkthrough_six_panel.mp4">Open Walkthrough</a></p></noscript>
+</article>
+<article class="scene" id="counter" aria-labelledby="counter-title" data-mode="walkthrough">
+<header class="scene-heading"><h3 id="counter-title">Counter</h3><nav class="modes" aria-label="Counter video format"><a data-mode="comparison" href="#counter/comparison">Method Comparison</a><a data-mode="walkthrough" href="#counter/walkthrough" aria-current="true">Walkthrough</a></nav></header>
+<div class="screen screen--method-grid" style="--grid-video-ratio: 2.25"><video class="film" controls muted playsinline preload="none" loop width="2340" height="1040" src="assets/results/mip360_counter_walkthrough_six_panel.mp4" poster="assets/results/mip360_counter_walkthrough_six_panel.jpg" aria-label="Counter — Walkthrough" aria-describedby="counter-methods"></video>
+<ol class="method-labels" id="counter-methods" aria-label="Methods in reading order"><li>3DGS</li><li>Replicate<wbr>AnyScene</li><li>HoloScene</li><li>GPT-6.2 Astra</li><li>AHa-3D</li><li class="ours">Ours</li></ol>
+</div>
+<p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/results/mip360_counter_walkthrough_six_panel.mp4">Open video file</a></p>
+<noscript><p><a href="assets/results/mip360_counter_inputview_six_panel.mp4">Open Method Comparison</a> · <a href="assets/results/mip360_counter_walkthrough_six_panel.mp4">Open Walkthrough</a></p></noscript>
+</article>
+<article class="scene" id="bonsai" aria-labelledby="bonsai-title" data-mode="walkthrough">
+<header class="scene-heading"><h3 id="bonsai-title">Bonsai</h3><nav class="modes" aria-label="Bonsai video format"><a data-mode="comparison" href="#bonsai/comparison">Method Comparison</a><a data-mode="walkthrough" href="#bonsai/walkthrough" aria-current="true">Walkthrough</a></nav></header>
+<div class="screen screen--method-grid" style="--grid-video-ratio: 2.25"><video class="film" controls muted playsinline preload="none" loop width="2340" height="1040" src="assets/results/mip360_bonsai_walkthrough_six_panel.mp4" poster="assets/results/mip360_bonsai_walkthrough_six_panel.jpg" aria-label="Bonsai — Walkthrough" aria-describedby="bonsai-methods"></video>
+<ol class="method-labels" id="bonsai-methods" aria-label="Methods in reading order"><li>3DGS</li><li>Replicate<wbr>AnyScene</li><li>HoloScene</li><li>GPT-6.2 Astra</li><li>AHa-3D</li><li class="ours">Ours</li></ol>
+</div>
+<p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/results/mip360_bonsai_walkthrough_six_panel.mp4">Open video file</a></p>
+<noscript><p><a href="assets/results/mip360_bonsai_inputview_six_panel.mp4">Open Method Comparison</a> · <a href="assets/results/mip360_bonsai_walkthrough_six_panel.mp4">Open Walkthrough</a></p></noscript>
+</article>
+<article class="scene" id="kitchen" aria-labelledby="kitchen-title" data-mode="walkthrough">
+<header class="scene-heading"><h3 id="kitchen-title">Kitchen</h3><nav class="modes" aria-label="Kitchen video format"><a data-mode="comparison" href="#kitchen/comparison">Method Comparison</a><a data-mode="walkthrough" href="#kitchen/walkthrough" aria-current="true">Walkthrough</a></nav></header>
+<div class="screen screen--method-grid" style="--grid-video-ratio: 2.25"><video class="film" controls muted playsinline preload="none" loop width="2340" height="1040" src="assets/results/mip360_kitchen_walkthrough_six_panel.mp4" poster="assets/results/mip360_kitchen_walkthrough_six_panel.jpg" aria-label="Kitchen — Walkthrough" aria-describedby="kitchen-methods"></video>
+<ol class="method-labels" id="kitchen-methods" aria-label="Methods in reading order"><li>3DGS</li><li>Replicate<wbr>AnyScene</li><li>HoloScene</li><li>GPT-6.2 Astra</li><li>AHa-3D</li><li class="ours">Ours</li></ol>
+</div>
+<p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/results/mip360_kitchen_walkthrough_six_panel.mp4">Open video file</a></p>
+<noscript><p><a href="assets/results/mip360_kitchen_inputview_six_panel.mp4">Open Method Comparison</a> · <a href="assets/results/mip360_kitchen_walkthrough_six_panel.mp4">Open Walkthrough</a></p></noscript>
+</article>
+<article class="scene" id="cafe2" aria-labelledby="cafe2-title" data-mode="walkthrough">
+<header class="scene-heading"><h3 id="cafe2-title">cafe2</h3><nav class="modes" aria-label="cafe2 video format"><a data-mode="comparison" href="#cafe2/comparison">Method Comparison</a><a data-mode="walkthrough" href="#cafe2/walkthrough" aria-current="true">Walkthrough</a></nav></header>
+<div class="screen screen--method-grid" style="--grid-video-ratio: 2.0082644628099175"><video class="film" controls muted playsinline preload="none" loop width="1944" height="968" src="assets/results/scannet_scene0247_00_walkthrough_six_panel.mp4" poster="assets/results/scannet_scene0247_00_walkthrough_six_panel.jpg" aria-label="cafe2 — Walkthrough" aria-describedby="cafe2-methods"></video>
+<ol class="method-labels" id="cafe2-methods" aria-label="Methods in reading order"><li>Official Mesh</li><li>Replicate<wbr>AnyScene</li><li>HoloScene</li><li>GPT-6.2 Astra</li><li>AHa-3D</li><li class="ours">Ours</li></ol>
+</div>
+<p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/results/scannet_scene0247_00_walkthrough_six_panel.mp4">Open video file</a></p>
+<noscript><p><a href="assets/results/scannet_scene0247_00_inputview_six_panel.mp4">Open Method Comparison</a> · <a href="assets/results/scannet_scene0247_00_walkthrough_six_panel.mp4">Open Walkthrough</a></p></noscript>
+</article>
+<article class="scene" id="scannet0114" aria-labelledby="scannet0114-title" data-mode="walkthrough">
+<header class="scene-heading"><h3 id="scannet0114-title">ScanNet 0114_00</h3><nav class="modes" aria-label="ScanNet 0114_00 video format"><a data-mode="comparison" href="#scannet0114/comparison">Method Comparison</a><a data-mode="walkthrough" href="#scannet0114/walkthrough" aria-current="true">Walkthrough</a></nav></header>
+<div class="screen screen--method-grid" style="--grid-video-ratio: 2.0082644628099175"><video class="film" controls muted playsinline preload="none" loop width="1944" height="968" src="assets/results/scannet_scene0114_00_walkthrough_six_panel.mp4" poster="assets/results/scannet_scene0114_00_walkthrough_six_panel.jpg" aria-label="ScanNet 0114_00 — Walkthrough" aria-describedby="scannet0114-methods"></video>
+<ol class="method-labels" id="scannet0114-methods" aria-label="Methods in reading order"><li>Official Mesh</li><li>Replicate<wbr>AnyScene</li><li>HoloScene</li><li>GPT-6.2 Astra</li><li>AHa-3D</li><li class="ours">Ours</li></ol>
+</div>
+<p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/results/scannet_scene0114_00_walkthrough_six_panel.mp4">Open video file</a></p>
+<noscript><p><a href="assets/results/scannet_scene0114_00_inputview_six_panel.mp4">Open Method Comparison</a> · <a href="assets/results/scannet_scene0114_00_walkthrough_six_panel.mp4">Open Walkthrough</a></p></noscript>
+</article>
+<article class="scene" id="room1" aria-labelledby="room1-title" data-mode="walkthrough">
+<header class="scene-heading"><h3 id="room1-title">Replica Room 1</h3><nav class="modes" aria-label="Replica Room 1 video format"><a data-mode="comparison" href="#room1/comparison">Method Comparison</a><a data-mode="walkthrough" href="#room1/walkthrough" aria-current="true">Walkthrough</a></nav></header>
+<div class="screen screen--method-grid" style="--grid-video-ratio: 1.5"><video class="film" controls muted playsinline preload="none" loop width="1536" height="1024" src="assets/results/replica_room_0_walkthrough_six_panel.mp4" poster="assets/results/replica_room_0_walkthrough_six_panel.jpg" aria-label="Replica Room 1 — Walkthrough" aria-describedby="room1-methods"></video>
+<ol class="method-labels" id="room1-methods" aria-label="Methods in reading order"><li>Official Mesh</li><li>Replicate<wbr>AnyScene</li><li>HoloScene</li><li>GPT-6.2 Astra</li><li>AHa-3D</li><li class="ours">Ours</li></ol>
+</div>
+<p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/results/replica_room_0_walkthrough_six_panel.mp4">Open video file</a></p>
+<noscript><p><a href="assets/results/replica_room_0_inputview_six_panel.mp4">Open Method Comparison</a> · <a href="assets/results/replica_room_0_walkthrough_six_panel.mp4">Open Walkthrough</a></p></noscript>
+</article>
+<article class="scene" id="room2" aria-labelledby="room2-title" data-mode="walkthrough">
+<header class="scene-heading"><h3 id="room2-title">Replica Room 2</h3><nav class="modes" aria-label="Replica Room 2 video format"><a data-mode="comparison" href="#room2/comparison">Method Comparison</a><a data-mode="walkthrough" href="#room2/walkthrough" aria-current="true">Walkthrough</a></nav></header>
+<div class="screen screen--method-grid" style="--grid-video-ratio: 1.5"><video class="film" controls muted playsinline preload="none" loop width="1536" height="1024" src="assets/results/replica_room_2_walkthrough_six_panel.mp4" poster="assets/results/replica_room_2_walkthrough_six_panel.jpg" aria-label="Replica Room 2 — Walkthrough" aria-describedby="room2-methods"></video>
+<ol class="method-labels" id="room2-methods" aria-label="Methods in reading order"><li>Official Mesh</li><li>Replicate<wbr>AnyScene</li><li>HoloScene</li><li>GPT-6.2 Astra</li><li>AHa-3D</li><li class="ours">Ours</li></ol>
+</div>
+<p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/results/replica_room_2_walkthrough_six_panel.mp4">Open video file</a></p>
+<noscript><p><a href="assets/results/replica_room_2_inputview_six_panel.mp4">Open Method Comparison</a> · <a href="assets/results/replica_room_2_walkthrough_six_panel.mp4">Open Walkthrough</a></p></noscript>
+</article>
+<article class="scene" id="room3" aria-labelledby="room3-title" data-mode="walkthrough">
+<header class="scene-heading"><h3 id="room3-title">Replica Room 3</h3><nav class="modes" aria-label="Replica Room 3 video format"><a data-mode="comparison" href="#room3/comparison">Method Comparison</a><a data-mode="walkthrough" href="#room3/walkthrough" aria-current="true">Walkthrough</a></nav></header>
+<div class="screen screen--method-grid" style="--grid-video-ratio: 1.5"><video class="film" controls muted playsinline preload="none" loop width="1536" height="1024" src="assets/results/replica_room_1_walkthrough_six_panel.mp4" poster="assets/results/replica_room_1_walkthrough_six_panel.jpg" aria-label="Replica Room 3 — Walkthrough" aria-describedby="room3-methods"></video>
+<ol class="method-labels" id="room3-methods" aria-label="Methods in reading order"><li>Official Mesh</li><li>Replicate<wbr>AnyScene</li><li>HoloScene</li><li>GPT-6.2 Astra</li><li>AHa-3D</li><li class="ours">Ours</li></ol>
+</div>
+<p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/results/replica_room_1_walkthrough_six_panel.mp4">Open video file</a></p>
+<noscript><p><a href="assets/results/replica_room_1_inputview_six_panel.mp4">Open Method Comparison</a> · <a href="assets/results/replica_room_1_walkthrough_six_panel.mp4">Open Walkthrough</a></p></noscript>
+</article>
+</section>
+<section class="scene-group" id="more-results" aria-labelledby="more-results-title"><h2 id="more-results-title">More Results</h2>
+<article class="scene" id="cafe" aria-labelledby="cafe-title" data-mode="comparison">
+<header class="scene-heading"><h3 id="cafe-title">Café</h3></header>
+<div class="screen"><video class="film" controls muted playsinline preload="none" loop width="1920" height="540" src="assets/results/cafe-two-panels.mp4" poster="assets/results/cafe-two-panels.jpg" aria-label="Café — Real and reconstructed views"></video>
+</div>
+<p class="film-error" role="status" hidden>Playback unavailable. <a href="assets/results/cafe-two-panels.mp4">Open video file</a></p>
+</article>
+</section>
+</div></div>
 </main>
-<script type="application/json" id="catalog">[{"id":"room","title":"Living Room","walkthrough":{"file":"assets/films/room-walkthrough.mp4","poster":"assets/stills/room-walkthrough.jpg","width":1280,"height":720,"fps":24.0,"frames":572,"duration":23.833333},"comparison":{"file":"assets/films/room-comparison.mp4","poster":"assets/stills/room-comparison.jpg","width":1512,"height":504,"fps":24.0,"frames":311,"duration":12.958333}},{"id":"counter","title":"Counter","comparison":{"file":"assets/films/counter-method-comparison.mp4","poster":"assets/stills/counter-method-comparison.jpg","width":2340,"height":1040,"fps":24.0,"frames":240,"duration":10.0},"walkthrough":{"file":"assets/films/counter-walkthrough-comparison.mp4","poster":"assets/stills/counter-walkthrough-comparison.jpg","width":2340,"height":1040,"fps":24.0,"frames":360,"duration":15.0,"firstMethod":"3DGS"}},{"id":"bonsai","title":"Bonsai","comparison":{"file":"assets/films/bonsai-method-comparison.mp4","poster":"assets/stills/bonsai-method-comparison.jpg","width":2340,"height":1040,"fps":24.0,"frames":292,"duration":12.166667},"walkthrough":{"file":"assets/films/bonsai-walkthrough-comparison.mp4","poster":"assets/stills/bonsai-walkthrough-comparison.jpg","width":2340,"height":1040,"fps":24.0,"frames":360,"duration":15.0,"firstMethod":"3DGS"}},{"id":"cafe2","title":"cafe2","walkthrough":{"file":"assets/films/cafe2-walkthrough.mp4","poster":"assets/stills/cafe2-walkthrough.jpg","width":1280,"height":720,"fps":30.0,"frames":870,"duration":29.0},"comparison":{"file":"assets/films/cafe2-comparison.mp4","poster":"assets/stills/cafe2-comparison.jpg","width":1296,"height":484,"fps":30.0,"frames":4228,"duration":140.933333}},{"id":"room1","title":"Replica Room 1","comparison":{"file":"assets/films/room1-comparison.mp4","poster":"assets/stills/room1-comparison.jpg","width":1536,"height":1024,"fps":30.0,"frames":811,"duration":27.033}},{"id":"room2","title":"Replica Room 2","comparison":{"file":"assets/films/room2-comparison.mp4","poster":"assets/stills/room2-comparison.jpg","width":1536,"height":1024,"fps":30.0,"frames":731,"duration":24.366667}},{"id":"room3","title":"Replica Room 3","comparison":{"file":"assets/films/room3-comparison.mp4","poster":"assets/stills/room3-comparison.jpg","width":1536,"height":1024,"fps":30.0,"frames":371,"duration":12.366}},{"id":"cafe","title":"Café","walkthrough":{"file":"assets/films/cafe-walkthrough.mp4","poster":"assets/stills/cafe-walkthrough.jpg","width":960,"height":540,"fps":24.0,"frames":720,"duration":30.0},"comparison":{"file":"assets/films/cafe-comparison.mp4","poster":"assets/stills/cafe-comparison.jpg","width":1920,"height":540,"fps":24.0,"frames":361,"duration":15.041667}},{"id":"cinema","title":"Home Cinema","walkthrough":{"file":"assets/films/cinema-walkthrough.mp4","poster":"assets/stills/cinema-walkthrough.jpg","width":960,"height":540,"fps":24.0,"frames":720,"duration":30.0},"comparison":{"file":"assets/films/cinema-comparison.mp4","poster":"assets/stills/cinema-comparison.jpg","width":1920,"height":540,"fps":24.0,"frames":369,"duration":15.375}},{"id":"hotel","title":"Hotel Room","walkthrough":{"file":"assets/films/hotel-walkthrough.mp4","poster":"assets/stills/hotel-walkthrough.jpg","width":960,"height":540,"fps":24.0,"frames":720,"duration":30.0},"comparison":{"file":"assets/films/hotel-comparison.mp4","poster":"assets/stills/hotel-comparison.jpg","width":1920,"height":540,"fps":24.0,"frames":411,"duration":17.125}},{"id":"dining","title":"Dining Room","walkthrough":{"file":"assets/films/dining-walkthrough.mp4","poster":"assets/stills/dining-walkthrough.jpg","width":960,"height":540,"fps":24.0,"frames":720,"duration":30.0},"comparison":{"file":"assets/films/dining-comparison.mp4","poster":"assets/stills/dining-comparison.jpg","width":1920,"height":540,"fps":24.0,"frames":379,"duration":15.791667}}]</script>
-</body>
-</html>
+<script type="application/json" id="catalog">[{"id":"room","title":"Living Room","comparison":{"file":"assets/results/mip360_room_inputview_six_panel.mp4","poster":"assets/results/mip360_room_inputview_six_panel.jpg","width":2340,"height":1040,"fps":30.0,"frames":311,"duration":10.366016},"walkthrough":{"file":"assets/results/mip360_room_walkthrough_six_panel.mp4","poster":"assets/results/mip360_room_walkthrough_six_panel.jpg","width":2340,"height":1040,"fps":30.0,"frames":450,"duration":15.0,"firstMethod":"3DGS"}},{"id":"counter","title":"Counter","comparison":{"file":"assets/results/mip360_counter_inputview_six_panel.mp4","poster":"assets/results/mip360_counter_inputview_six_panel.jpg","width":2340,"height":1040,"fps":24.0,"frames":240,"duration":10.0},"walkthrough":{"file":"assets/results/mip360_counter_walkthrough_six_panel.mp4","poster":"assets/results/mip360_counter_walkthrough_six_panel.jpg","width":2340,"height":1040,"fps":24.0,"frames":360,"duration":15.0,"firstMethod":"3DGS"}},{"id":"bonsai","title":"Bonsai","comparison":{"file":"assets/results/mip360_bonsai_inputview_six_panel.mp4","poster":"assets/results/mip360_bonsai_inputview_six_panel.jpg","width":2340,"height":1040,"fps":24.0,"frames":292,"duration":12.166667},"walkthrough":{"file":"assets/results/mip360_bonsai_walkthrough_six_panel.mp4","poster":"assets/results/mip360_bonsai_walkthrough_six_panel.jpg","width":2340,"height":1040,"fps":24.0,"frames":360,"duration":15.0,"firstMethod":"3DGS"}},{"id":"kitchen","title":"Kitchen","comparison":{"file":"assets/results/mip360_kitchen_inputview_six_panel.mp4","poster":"assets/results/mip360_kitchen_inputview_six_panel.jpg","width":2340,"height":1040,"fps":30.0,"frames":279,"duration":9.3},"walkthrough":{"file":"assets/results/mip360_kitchen_walkthrough_six_panel.mp4","poster":"assets/results/mip360_kitchen_walkthrough_six_panel.jpg","width":2340,"height":1040,"fps":30.0,"frames":450,"duration":15.0,"firstMethod":"3DGS"}},{"id":"cafe2","title":"cafe2","comparison":{"file":"assets/results/scannet_scene0247_00_inputview_six_panel.mp4","poster":"assets/results/scannet_scene0247_00_inputview_six_panel.jpg","width":1944,"height":968,"fps":30.0,"frames":4228,"duration":140.933333},"walkthrough":{"file":"assets/results/scannet_scene0247_00_walkthrough_six_panel.mp4","poster":"assets/results/scannet_scene0247_00_walkthrough_six_panel.jpg","width":1944,"height":968,"fps":30.0,"frames":450,"duration":15.0,"firstMethod":"Official Mesh"}},{"id":"scannet0114","title":"ScanNet 0114_00","comparison":{"file":"assets/results/scannet_scene0114_00_inputview_six_panel.mp4","poster":"assets/results/scannet_scene0114_00_inputview_six_panel.jpg","width":1944,"height":968,"fps":30.0,"frames":1905,"duration":63.5},"walkthrough":{"file":"assets/results/scannet_scene0114_00_walkthrough_six_panel.mp4","poster":"assets/results/scannet_scene0114_00_walkthrough_six_panel.jpg","width":1944,"height":968,"fps":30.0,"frames":450,"duration":15.0,"firstMethod":"Official Mesh"}},{"id":"room1","title":"Replica Room 1","comparison":{"file":"assets/results/replica_room_0_inputview_six_panel.mp4","poster":"assets/results/replica_room_0_inputview_six_panel.jpg","width":1536,"height":1024,"fps":30.0,"frames":811,"duration":27.033008},"walkthrough":{"file":"assets/results/replica_room_0_walkthrough_six_panel.mp4","poster":"assets/results/replica_room_0_walkthrough_six_panel.jpg","width":1536,"height":1024,"fps":30.0,"frames":450,"duration":15.0,"firstMethod":"Official Mesh"}},{"id":"room2","title":"Replica Room 2","comparison":{"file":"assets/results/replica_room_2_inputview_six_panel.mp4","poster":"assets/results/replica_room_2_inputview_six_panel.jpg","width":1536,"height":1024,"fps":30.0,"frames":731,"duration":24.366016},"walkthrough":{"file":"assets/results/replica_room_2_walkthrough_six_panel.mp4","poster":"assets/results/replica_room_2_walkthrough_six_panel.jpg","width":1536,"height":1024,"fps":30.0,"frames":450,"duration":15.0,"firstMethod":"Official Mesh"}},{"id":"room3","title":"Replica Room 3","comparison":{"file":"assets/results/replica_room_1_inputview_six_panel.mp4","poster":"assets/results/replica_room_1_inputview_six_panel.jpg","width":1536,"height":1024,"fps":30.0,"frames":371,"duration":12.366016},"walkthrough":{"file":"assets/results/replica_room_1_walkthrough_six_panel.mp4","poster":"assets/results/replica_room_1_walkthrough_six_panel.jpg","width":1536,"height":1024,"fps":30.0,"frames":450,"duration":15.0,"firstMethod":"Official Mesh"}},{"id":"cafe","title":"Café","comparison":{"file":"assets/results/cafe-two-panels.mp4","poster":"assets/results/cafe-two-panels.jpg","width":1920,"height":540,"fps":24.0,"frames":361,"duration":15.041667}}]</script>
+</body></html>

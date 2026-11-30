@@ -4,11 +4,7 @@
   const scenes = new Map(catalog.map(scene => [scene.id, scene]));
   const sections = [...document.querySelectorAll('.scene')];
   const contents = [...document.querySelectorAll('.contents a')];
-  const cover = document.querySelector('#cover-film');
-  const toggle = document.querySelector('#cover-toggle');
   const auto = !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
-  let coverWanted = auto;
-  let coverVisible = false;
   let activeFilm = null;
   const visited = new WeakSet();
   const fractions = new Map();
@@ -68,12 +64,9 @@
   }
   function updatePlayback() {
     if (document.hidden) {
-      cover.pause();
       sections.forEach(section => section.querySelector('.film').pause());
       return;
     }
-    if (coverWanted && coverVisible) play(cover);
-    else cover.pause();
     let target = null;
     const selectedId = location.hash.slice(1).split('/')[0];
     for (const [film, ratio] of fractions) {
@@ -91,19 +84,6 @@
       play(target);
     }
   }
-  toggle.hidden = false;
-  function coverLabel() {
-    const label = cover.paused ? 'Play background' : 'Pause background';
-    toggle.textContent = label;
-    toggle.setAttribute('aria-label', label + ' video');
-  }
-  cover.addEventListener('play', coverLabel);
-  cover.addEventListener('pause', coverLabel);
-  toggle.addEventListener('click', () => {
-    coverWanted = cover.paused;
-    if (coverWanted) play(cover);
-    else cover.pause();
-  });
   for (const section of sections) {
     const film = section.querySelector('.film');
     film.addEventListener('play', () => {
@@ -127,13 +107,9 @@
   route();
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.target === cover) coverVisible = entry.intersectionRatio > .1;
-        else fractions.set(entry.target, entry.intersectionRatio);
-      }
+      for (const entry of entries) fractions.set(entry.target, entry.intersectionRatio);
       updatePlayback();
     }, {threshold: [0,.1,.3,.55,.8,1]});
-    observer.observe(cover);
     sections.forEach(section => observer.observe(section.querySelector('.film')));
     document.addEventListener('visibilitychange', updatePlayback);
   }
